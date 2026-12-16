@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-16 22:34Z (pin sync_readme marker boundaries)
+Last updated: 2026-12-16 22:35Z (pin sync_readme count and table boundaries)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 57 | 59 | 97% |
+| 2 | Coverage | 61 | 63 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **77** | **80** | **96%** |
+| **All phases** | **Readiness total** | **81** | **84** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -186,6 +186,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.57** Pin the exact value and block-splitting boundary behaviour of `METRICS_END` in `tests/test_scripts_sync_readmepy_metrics_end.py`. S. Deps: none. Done when: boundary and non-boundary marker inputs are asserted and fail if the constant changes. **Issue:** #237. (done 2026-12-16: `METRICS_END` boundary pinned.)
 - [x] **2.58** Pin the exact value and block-splitting boundary behaviour of `ACCOUNTS_START` in `tests/test_scripts_sync_readmepy_accounts_start.py`. S. Deps: none. Done when: boundary and non-boundary marker inputs are asserted and fail if the constant changes. **Issue:** #238. (done 2026-12-16: `ACCOUNTS_START` boundary pinned.)
 - [x] **2.59** Pin the exact value and block-splitting boundary behaviour of `ACCOUNTS_END` in `tests/test_scripts_sync_readmepy_accounts_end.py`. S. Deps: none. Done when: boundary and non-boundary marker inputs are asserted and fail if the constant changes. **Issue:** #239. (done 2026-12-16: `ACCOUNTS_END` boundary pinned.)
+- [x] **2.60** Pin `count_fixtures` boundary behaviour in `tests/test_scripts_sync_readmepy_count_fixtures.py`. S. Deps: none. Done when: real, missing, empty and incomplete fixture directories are asserted. **Issue:** #240. (done 2026-12-16: `count_fixtures` boundary pinned.)
+- [x] **2.61** Pin `count_networks` boundary behaviour in `tests/test_scripts_sync_readmepy_count_networks.py`. S. Deps: none. Done when: real split, missing directory, unknown networks and malformed sidecars are asserted. **Issue:** #241. (done 2026-12-16: `count_networks` boundary pinned.)
+- [x] **2.62** Pin `count_tests` boundary behaviour in `tests/test_scripts_sync_readmepy_count_tests.py`. S. Deps: none. Done when: suite sum, empty scratch root and discovery failure are asserted. **Issue:** #242. (done 2026-12-16: `count_tests` boundary pinned.)
+- [x] **2.63** Pin `generate_metrics_table` boundary behaviour in `tests/test_scripts_sync_readmepy_generate_metrics_table.py`. S. Deps: none. Done when: zero, representative and default split inputs are asserted. **Issue:** #243. (done 2026-12-16: `generate_metrics_table` boundary pinned.)
 
 ### Phase 3: Consumer contract
 
@@ -209,6 +213,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-16 22:35 | Tasks 2.60 to 2.63 (closing #240, #241, #242, #243): pin count and metrics table boundary behaviour in focused sync_readme tests. | 2.60, 2.61, 2.62, 2.63 |
 | 2026-12-16 22:34 | Tasks 2.56 to 2.59 (closing #236, #237, #238, #239): pin the exact values and block-splitting boundary behaviour of the four README marker constants in focused tests. | 2.56, 2.57, 2.58, 2.59 |
 | 2026-12-16 19:24 | Tasks 2.52 to 2.55 (closing #258, #261, #262, #264): pin `NoRedirect`, `fetch`, `verify_network` and `sidecar` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |
