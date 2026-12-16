@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-16 22:39Z (pin capture module constants)
+Last updated: 2026-12-16 22:41Z (touch)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 69 | 71 | 97% |
+| 2 | Coverage | 73 | 75 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **89** | **92** | **97%** |
+| **All phases** | **Readiness total** | **93** | **96** | **97%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -198,6 +198,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.69** Pin `ENDPOINTS` boundary behaviour in `tests/test_tools_capturepy_endpoints.py`. S. Deps: none. Done when: exact map, unknown-network refusal before fetch and https values are asserted. **Issue:** #249. (done 2026-12-16: `ENDPOINTS` boundary pinned.)
 - [x] **2.70** Pin `PASSPHRASES` boundary behaviour in `tests/test_tools_capturepy_passphrases.py`. S. Deps: none. Done when: exact map, matching verification and mismatch refusal are asserted. **Issue:** #250. (done 2026-12-16: `PASSPHRASES` boundary pinned.)
 - [x] **2.71** Pin `USER_AGENT` boundary behaviour in `tests/test_tools_capturepy_user_agent.py`. S. Deps: none. Done when: exact value, request header and timeout are asserted. **Issue:** #251. (done 2026-12-16: `USER_AGENT` boundary pinned.)
+- [x] **2.72** Pin `tools/manifest.py` `REPO_ROOT` boundary behaviour in `tests/test_tools_manifestpy_repo_root.py`. S. Deps: none. Done when: checkout resolution, shipped paths and absolute path cases are asserted. **Issue:** #267. (done 2026-12-16: manifest `REPO_ROOT` boundary pinned.)
+- [x] **2.73** Pin `tools/manifest.py` `FIXTURES_DIR` boundary behaviour in `tests/test_tools_manifestpy_fixtures_dir.py`. S. Deps: none. Done when: default binding, missing/empty directories and patched directory cases are asserted. **Issue:** #268. (done 2026-12-16: manifest `FIXTURES_DIR` boundary pinned.)
+- [x] **2.74** Pin `build_manifest` boundary behaviour in `tests/test_tools_manifestpy_build_manifest.py`. S. Deps: none. Done when: missing/empty roots, sorting, digest fallback and incomplete entries are asserted. **Issue:** #269. (done 2026-12-16: `build_manifest` boundary pinned.)
+- [x] **2.75** Pin `SCHEMA_VERSION` boundary behaviour in `tests/test_validatepy_schema_version.py`. S. Deps: none. Done when: exact value, current version acceptance, next version and string rejection are asserted. **Issue:** #271. (done 2026-12-16: `SCHEMA_VERSION` boundary pinned.)
 
 ### Phase 3: Consumer contract
 
@@ -221,6 +225,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-16 22:41 | Tasks 2.72 to 2.75 (closing #267, #268, #269, #271): pin manifest path helpers, build_manifest and SCHEMA_VERSION boundaries in focused tests. | 2.72, 2.73, 2.74, 2.75 |
 | 2026-12-16 22:39 | Tasks 2.68 to 2.71 (closing #248, #249, #250, #251): pin capture repository root, endpoints, passphrases and user agent boundaries. | 2.68, 2.69, 2.70, 2.71 |
 | 2026-12-16 22:36 | Tasks 2.64 to 2.67 (closing #244, #245, #246, #247): pin accounts table, badge JSON, sync and CLI boundary behaviour in focused sync_readme tests. | 2.64, 2.65, 2.66, 2.67 |
 | 2026-12-16 22:35 | Tasks 2.60 to 2.63 (closing #240, #241, #242, #243): pin count and metrics table boundary behaviour in focused sync_readme tests. | 2.60, 2.61, 2.62, 2.63 |
