@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-16 22:35Z (pin sync_readme count and table boundaries)
+Last updated: 2026-12-16 22:36Z (pin sync_readme table and sync boundaries)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 61 | 63 | 97% |
+| 2 | Coverage | 65 | 67 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **81** | **84** | **96%** |
+| **All phases** | **Readiness total** | **85** | **88** | **97%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -190,6 +190,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.61** Pin `count_networks` boundary behaviour in `tests/test_scripts_sync_readmepy_count_networks.py`. S. Deps: none. Done when: real split, missing directory, unknown networks and malformed sidecars are asserted. **Issue:** #241. (done 2026-12-16: `count_networks` boundary pinned.)
 - [x] **2.62** Pin `count_tests` boundary behaviour in `tests/test_scripts_sync_readmepy_count_tests.py`. S. Deps: none. Done when: suite sum, empty scratch root and discovery failure are asserted. **Issue:** #242. (done 2026-12-16: `count_tests` boundary pinned.)
 - [x] **2.63** Pin `generate_metrics_table` boundary behaviour in `tests/test_scripts_sync_readmepy_generate_metrics_table.py`. S. Deps: none. Done when: zero, representative and default split inputs are asserted. **Issue:** #243. (done 2026-12-16: `generate_metrics_table` boundary pinned.)
+- [x] **2.64** Pin `generate_accounts_table` boundary behaviour in `tests/test_scripts_sync_readmepy_generate_accounts_table.py`. S. Deps: none. Done when: real, missing, empty and sidecar-fallback sorting cases are asserted. **Issue:** #244. (done 2026-12-16: `generate_accounts_table` boundary pinned.)
+- [x] **2.65** Pin `build_badge_json` boundary behaviour in `tests/test_scripts_sync_readmepy_build_badge_json.py`. S. Deps: none. Done when: empty, representative and independent-dict cases are asserted. **Issue:** #245. (done 2026-12-16: `build_badge_json` boundary pinned.)
+- [x] **2.66** Pin `sync` boundary behaviour in `tests/test_scripts_sync_readmepy_sync.py`. S. Deps: none. Done when: check mode, write/check round trip and duplicate shape-gap markers are asserted. **Issue:** #246. (done 2026-12-16: `sync` boundary pinned.)
+- [x] **2.67** Pin `main` boundary behaviour in `tests/test_scripts_sync_readmepy_main.py`. S. Deps: none. Done when: default, check, failure, unknown option and help exit codes are asserted. **Issue:** #247. (done 2026-12-16: `main` boundary pinned.)
 
 ### Phase 3: Consumer contract
 
@@ -213,6 +217,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-16 22:36 | Tasks 2.64 to 2.67 (closing #244, #245, #246, #247): pin accounts table, badge JSON, sync and CLI boundary behaviour in focused sync_readme tests. | 2.64, 2.65, 2.66, 2.67 |
 | 2026-12-16 22:35 | Tasks 2.60 to 2.63 (closing #240, #241, #242, #243): pin count and metrics table boundary behaviour in focused sync_readme tests. | 2.60, 2.61, 2.62, 2.63 |
 | 2026-12-16 22:34 | Tasks 2.56 to 2.59 (closing #236, #237, #238, #239): pin the exact values and block-splitting boundary behaviour of the four README marker constants in focused tests. | 2.56, 2.57, 2.58, 2.59 |
 | 2026-12-16 19:24 | Tasks 2.52 to 2.55 (closing #258, #261, #262, #264): pin `NoRedirect`, `fetch`, `verify_network` and `sidecar` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
