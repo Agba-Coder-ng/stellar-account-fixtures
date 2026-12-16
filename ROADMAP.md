@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-16 22:41Z (touch)
+Last updated: 2026-12-16 22:42Z (pin capture ID_SHAPE, Refused, redirect and OPENER boundaries)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 73 | 75 | 97% |
+| 2 | Coverage | 77 | 79 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **93** | **96** | **97%** |
+| **All phases** | **Readiness total** | **97** | **100** | **97%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -202,6 +202,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.73** Pin `tools/manifest.py` `FIXTURES_DIR` boundary behaviour in `tests/test_tools_manifestpy_fixtures_dir.py`. S. Deps: none. Done when: default binding, missing/empty directories and patched directory cases are asserted. **Issue:** #268. (done 2026-12-16: manifest `FIXTURES_DIR` boundary pinned.)
 - [x] **2.74** Pin `build_manifest` boundary behaviour in `tests/test_tools_manifestpy_build_manifest.py`. S. Deps: none. Done when: missing/empty roots, sorting, digest fallback and incomplete entries are asserted. **Issue:** #269. (done 2026-12-16: `build_manifest` boundary pinned.)
 - [x] **2.75** Pin `SCHEMA_VERSION` boundary behaviour in `tests/test_validatepy_schema_version.py`. S. Deps: none. Done when: exact value, current version acceptance, next version and string rejection are asserted. **Issue:** #271. (done 2026-12-16: `SCHEMA_VERSION` boundary pinned.)
+- [x] **2.76** Pin `ID_SHAPE` boundary behaviour in `tests/test_tools_capturepy_id_shape.py`. S. Deps: none. Done when: accepted and refused ids are asserted. **Issue:** #256. (done 2026-12-16: `tests/test_tools_capturepy_id_shape.py` pins the kebab-case pattern.)
+- [x] **2.77** Pin `Refused` boundary behaviour in `tests/test_tools_capturepy_refused.py`. S. Deps: none. Done when: exception type and message are asserted. **Issue:** #257. (done 2026-12-16: `tests/test_tools_capturepy_refused.py` pins the refusal exception.)
+- [x] **2.78** Pin `redirect_request` boundary behaviour in `tests/test_tools_capturepy_redirect_request.py`. S. Deps: none. Done when: redirect refusal message and status are asserted. **Issue:** #259. (done 2026-12-16: `tests/test_tools_capturepy_redirect_request.py` pins the redirect refusal.)
+- [x] **2.79** Pin `OPENER` boundary behaviour in `tests/test_tools_capturepy_opener.py`. S. Deps: none. Done when: handler composition and redirect refusal are asserted. **Issue:** #260. (done 2026-12-16: `tests/test_tools_capturepy_opener.py` pins the opener.)
 
 ### Phase 3: Consumer contract
 
@@ -225,6 +229,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-16 22:42 | Tasks 2.76 to 2.79 (closing #256, #257, #259, #260): pin `ID_SHAPE`, `Refused`, `NoRedirect.redirect_request` and `OPENER` boundaries in focused tests. | 2.76, 2.77, 2.78, 2.79 |
 | 2026-12-16 22:41 | Tasks 2.72 to 2.75 (closing #267, #268, #269, #271): pin manifest path helpers, build_manifest and SCHEMA_VERSION boundaries in focused tests. | 2.72, 2.73, 2.74, 2.75 |
 | 2026-12-16 22:39 | Tasks 2.68 to 2.71 (closing #248, #249, #250, #251): pin capture repository root, endpoints, passphrases and user agent boundaries. | 2.68, 2.69, 2.70, 2.71 |
 | 2026-12-16 22:36 | Tasks 2.64 to 2.67 (closing #244, #245, #246, #247): pin accounts table, badge JSON, sync and CLI boundary behaviour in focused sync_readme tests. | 2.64, 2.65, 2.66, 2.67 |
