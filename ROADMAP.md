@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-17 01:16Z (task 2.56: refuse bad roadmap path)
+Last updated: 2026-12-17 16:42Z (tasks 2.57, 2.58, 3.6, 3.7: root prefix, em-dash walk, badge schema constant, half-fixture count)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 54 | 56 | 96% |
-| 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **74** | **77** | **96%** |
+| 2 | Coverage | 56 | 58 | 97% |
+| 3 | Consumer contract | 6 | 7 | 86% |
+| **All phases** | **Readiness total** | **78** | **81** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -183,6 +183,8 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.54** Pin `capture.main` boundary behaviour in `tests/test_tools_capturepy_main.py`. S. Deps: none. Done when: exit codes 0, 1 and 2 and output streams are asserted. **Issue:** #266. (done 2026-12-16: `tests/test_tools_capturepy_main.py` pins the CLI contract.)
 - [x] **2.55** Pin `manifest.main` boundary behaviour in `tests/test_tools_manifestpy_main.py`. S. Deps: none. Done when: JSON Lines output and exit code are asserted. **Issue:** #270. (done 2026-12-16: `tests/test_tools_manifestpy_main.py` pins the manifest CLI.)
 - [x] **2.56** Refuse a `--check` path that is a directory or does not exist with one stderr line naming the path and exit 2 in `scripts/roadmap_progress.py`, covered by `tests/test_roadmap_progress_bad_path.py`. S. Deps: none. Done when: a directory and a missing path each print one line naming the path and exit 2, the default roadmap still passes, and the new subprocess suite passes. **Issue:** #211. (done 2026-12-17 01:16: the refusal runs before `Path.read_text`, so `IsADirectoryError` and `FileNotFoundError` can no longer escape as tracebacks.)
+- [x] **2.57** Document and pin repository-relative problem prefixes for root documents in `validate.py`, `SCHEMA.md` Section 6, and `tests/test_validate_root_prefix.py`. S. Deps: 2.9. Done when: every problem line begins with a repository-relative path (`fixtures/<name>`, `corpus/root-<network>.json`, `corpus/root-<network>.toml`), the forms are documented, network names and sorted output are preserved, and `tests/test_validate_root_prefix.py` passes. **Issue:** #207. (done 2026-12-17 16:42: extracted `where` in `check_root`, documented the fixture directory and root file repository-relative prefixes in `SCHEMA.md` Section 6, and pinned both prefixes and sorted output in `tests/test_validate_root_prefix.py`.)
+- [x] **2.58** Walk tracked repository text files for em dashes in `tests/test_no_em_dashes.py` and rename the single-file check in `tests/test_manifest.py`. S. Deps: none. Done when: `tests/test_manifest.py` names its single-file check accurately, `tests/test_no_em_dashes.py` scans all tracked text files while skipping binary files, `site/assets/`, and captured `account.json` payloads, and the shipped corpus and docs pass. **Issue:** #208. (done 2026-12-17 16:42: renamed `test_zero_em_dashes` to `test_this_file_has_zero_em_dashes` in `tests/test_manifest.py` and added the tracked-file walk in `tests/test_no_em_dashes.py`.)
 
 ### Phase 3: Consumer contract
 
@@ -191,6 +193,8 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [ ] **3.3** Airlock's Stellar-side detectors use at least one fixture from here. S. Deps: 3.1. Done when: G5 is ticked with the two repository names. **Issue:** #19.
 - [x] **3.4** This corpus reads one of its own captures back from the chain through the sibling action: `.posture/gauge.toml` declares the account behind `fixtures/testnet-multisig` as the capture describes it, and `.github/workflows/posture-watch.yml` runs that declaration on a schedule by `uses: posture-sec/stellar-posture-watch@<sha>`. S. Deps: none. Done when: the workflow has run on a runner from `main`, the tracking issue it maintains is named here with its label and the ledger it read, and the action's own roadmap can say a repository other than its own consumes it. **Issue:** #27. (done 2026-11-05 08:11: three dispatches of `posture-watch.yml` from `main` at `71dfffc`, whose logs are in section 7's row, opened issue #29 with the label `fixture-drift` at ledger 5568533 and left it alone on the run after that, and the action's own roadmap now names this repository as its second consumer.)
 - [x] **3.5** Generate the README uncovered-shape list from the `SCHEMA.md` Section 5 vocabulary and the union of fixture sidecar shapes. S. Deps: 0.4. Done when: `scripts/sync_readme.py` renders the marked list, `--check` detects drift, and `tests/test_readme_gap_list.py` verifies derivation and check-mode enforcement. **Issue:** #103. (done 2026-11-24: generated the README shape-gap block from schema labels and fixture sidecars, and added derivation and stale-check tests.)
+- [x] **3.6** Extract `BADGE_SCHEMA_VERSION` as a named module constant in `scripts/sync_readme.py` and assert it in `tests/test_readme_badge_schema.py`. S. Deps: none. Done when: `BADGE_SCHEMA_VERSION = 1` replaces the inline literal in `build_badge_json`, `tests/test_readme_badge_schema.py` asserts every written badge carries the constant with sorted keys, and `sync_readme.py --check` passes. **Issue:** #209. (done 2026-12-17 16:42: added `BADGE_SCHEMA_VERSION = 1` to `scripts/sync_readme.py`, wired it into `build_badge_json`, and added `tests/test_readme_badge_schema.py`.)
+- [x] **3.7** Require both `account.json` and `fixture.toml` in `count_fixtures()` in `scripts/sync_readme.py`, covered by `tests/test_readme_half_fixture.py`. S. Deps: 3.1. Done when: `count_fixtures()` skips directories missing either file while counting synthetic fixtures the same as captured ones, and `tests/test_readme_half_fixture.py` proves it. **Issue:** #210. (done 2026-12-17 16:42: updated `count_fixtures()` to require both `account.json` and `fixture.toml` to match `tools/manifest.py` and `validate.py`, and added `tests/test_readme_half_fixture.py`.)
 
 ## 6. Decision log
 
@@ -206,6 +210,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-17 16:42 | Tasks 2.57, 2.58, 3.6, 3.7 (closing #207, #208, #209, #210): extract `where` in `check_root`, document repository-relative problem prefixes in `SCHEMA.md` Section 6, and pin root prefixes in `tests/test_validate_root_prefix.py`; rename the single-file check in `tests/test_manifest.py` and add the tracked-file em-dash walk in `tests/test_no_em_dashes.py`; extract `BADGE_SCHEMA_VERSION = 1` in `scripts/sync_readme.py` with `tests/test_readme_badge_schema.py`; require both `account.json` and `fixture.toml` in `count_fixtures()` with `tests/test_readme_half_fixture.py`. README metrics and test badge data were regenerated for the added test cases. | 2.57, 2.58, 3.6, 3.7 |
 | 2026-12-17 01:16 | Task 2.56 (closing #211): `scripts/roadmap_progress.py` refuses a path that is a directory or does not exist with one stderr line naming the path and exit 2, following the convention `validate.py` already uses, instead of letting an `IsADirectoryError` or `FileNotFoundError` traceback escape. The default path and the exit 1 stale-table path are unchanged. `tests/test_roadmap_progress_bad_path.py` drives both cases as subprocesses. README metrics and badge data were regenerated for the added cases. | 2.56 |
 | 2026-12-16 19:06 | Tasks 2.52 to 2.55 (closing #263, #265, #266, #270): pin `toml_escape`, `capture`, `capture.main` and `manifest.main` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |

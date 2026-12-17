@@ -40,6 +40,7 @@ class CountFixturesTest(unittest.TestCase):
                 good = root / "good"
                 good.mkdir()
                 (good / "account.json").write_text("{}", encoding="utf-8")
+                (good / "fixture.toml").write_text('kind = "captured"\n', encoding="utf-8")
                 (root / "no-account").mkdir()
                 (root / "stray-file").write_text("x", encoding="utf-8")
                 self.assertEqual(sync_readme.count_fixtures(), 1)
