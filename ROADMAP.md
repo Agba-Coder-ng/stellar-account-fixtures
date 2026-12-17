@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-17 01:16Z (task 2.56: refuse bad roadmap path)
+Last updated: 2026-12-17 16:42Z (tasks 2.57 to 2.60: report header and roadmap_progress boundary tests)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 54 | 56 | 96% |
+| 2 | Coverage | 58 | 60 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **74** | **77** | **96%** |
+| **All phases** | **Readiness total** | **78** | **81** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -183,6 +183,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.54** Pin `capture.main` boundary behaviour in `tests/test_tools_capturepy_main.py`. S. Deps: none. Done when: exit codes 0, 1 and 2 and output streams are asserted. **Issue:** #266. (done 2026-12-16: `tests/test_tools_capturepy_main.py` pins the CLI contract.)
 - [x] **2.55** Pin `manifest.main` boundary behaviour in `tests/test_tools_manifestpy_main.py`. S. Deps: none. Done when: JSON Lines output and exit code are asserted. **Issue:** #270. (done 2026-12-16: `tests/test_tools_manifestpy_main.py` pins the manifest CLI.)
 - [x] **2.56** Refuse a `--check` path that is a directory or does not exist with one stderr line naming the path and exit 2 in `scripts/roadmap_progress.py`, covered by `tests/test_roadmap_progress_bad_path.py`. S. Deps: none. Done when: a directory and a missing path each print one line naming the path and exit 2, the default roadmap still passes, and the new subprocess suite passes. **Issue:** #211. (done 2026-12-17 01:16: the refusal runs before `Path.read_text`, so `IsADirectoryError` and `FileNotFoundError` can no longer escape as tracebacks.)
+- [x] **2.57** Prepend a stdout header naming the root, fixture count and distinct label count to `validate.py --report`, covered by `tests/test_validate_report_header.py`. S. Deps: none. Done when: `--report` starts stdout with one line naming the root, fixture count and label count without changing per-fixture rows or stream separation, and a test pins the header and counts for a two-fixture temporary corpus. **Issue:** #212. (done 2026-12-17 16:42: added `report_header` in `validate.py`, printed it first on stdout in `main` when `--report` is set, updated the CLI contract test for line 0 header + line 1 fixture row, and pinned counts in `tests/test_validate_report_header.py`.)
+- [x] **2.58** Pin `START` marker boundary behaviour in `tests/test_scripts_roadmap_progresspy_start.py`. S. Deps: none. Done when: boundary and non-boundary inputs for `START` in `scripts/roadmap_progress.py` are asserted. **Issue:** #214. (done 2026-12-17 16:42: `tests/test_scripts_roadmap_progresspy_start.py` pins the exact marker string, empty-block replacement, surrounding text preservation, non-matching variants and missing-marker failure.)
+- [x] **2.59** Pin `END` marker boundary behaviour in `tests/test_scripts_roadmap_progresspy_end.py`. S. Deps: none. Done when: boundary and non-boundary inputs for `END` in `scripts/roadmap_progress.py` are asserted. **Issue:** #215. (done 2026-12-17 16:42: `tests/test_scripts_roadmap_progresspy_end.py` pins the exact marker string, empty-block replacement, trailing text preservation, non-matching variants and missing-marker failure.)
+- [x] **2.60** Pin `HEADER` table boundary behaviour in `tests/test_scripts_roadmap_progresspy_header.py`. S. Deps: none. Done when: boundary and non-boundary inputs for `HEADER` in `scripts/roadmap_progress.py` are asserted. **Issue:** #216. (done 2026-12-17 16:42: `tests/test_scripts_roadmap_progresspy_header.py` pins the exact two-line table header, empty-row rendering, representative row rendering without mutation and column alignment.)
 
 ### Phase 3: Consumer contract
 
@@ -206,6 +210,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-17 16:42 | Tasks 2.57 to 2.60 (closing #212, #214, #215, #216): add a stdout report header naming root, fixture count and distinct label count to `validate.py --report` with `tests/test_validate_report_header.py` (updating `tests/test_validate_cli_contract.py` for the new first line), and pin `START`, `END` and `HEADER` boundary behaviour in `scripts/roadmap_progress.py` with focused unit tests. Regenerated roadmap progress and README test counts. | 2.57, 2.58, 2.59, 2.60 |
 | 2026-12-17 01:16 | Task 2.56 (closing #211): `scripts/roadmap_progress.py` refuses a path that is a directory or does not exist with one stderr line naming the path and exit 2, following the convention `validate.py` already uses, instead of letting an `IsADirectoryError` or `FileNotFoundError` traceback escape. The default path and the exit 1 stale-table path are unchanged. `tests/test_roadmap_progress_bad_path.py` drives both cases as subprocesses. README metrics and badge data were regenerated for the added cases. | 2.56 |
 | 2026-12-16 19:06 | Tasks 2.52 to 2.55 (closing #263, #265, #266, #270): pin `toml_escape`, `capture`, `capture.main` and `manifest.main` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |
