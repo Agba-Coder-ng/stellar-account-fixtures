@@ -37,14 +37,14 @@ def valid_account_id(seed_byte: int = 0) -> str:
 def write_root_public(corpus_dir: Path) -> None:
     document = json.dumps({"network_passphrase": validate.NETWORKS["public"][1]}) + "\n"
     path = corpus_dir / "root-public.json"
-    path.write_bytes(document.encode("utf-8"))
-    digest = hashlib.sha256(document.encode("utf-8")).hexdigest()
+    path.write_bytes(document.encode())
+    digest = hashlib.sha256(document.encode()).hexdigest()
     (corpus_dir / "root-public.toml").write_bytes(
         (
             'url = "https://horizon.stellar.org/"\n'
             'captured_at = "2026-11-25T00:00:00Z"\n'
             f'sha256 = "{digest}"\n'
-        ).encode("utf-8")
+        ).encode()
     )
 
 
@@ -61,7 +61,7 @@ def write_valid_synthetic(fixtures_dir: Path, fixture_id: str) -> str:
     directory = fixtures_dir / fixture_id
     directory.mkdir(parents=True)
     (directory / "account.json").write_bytes(
-        (json.dumps(account, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        (json.dumps(account, indent=2, sort_keys=True) + "\n").encode()
     )
     shapes = sorted(validate.shapes_of(account))
     labels = "".join(f'  "{label}",\n' for label in shapes)
@@ -76,7 +76,7 @@ def write_valid_synthetic(fixtures_dir: Path, fixture_id: str) -> str:
             "shape = [\n"
             f"{labels}"
             "]\n"
-        ).encode("utf-8")
+        ).encode()
     )
     return f"fixtures/{fixture_id}: {', '.join(shapes)}"
 
