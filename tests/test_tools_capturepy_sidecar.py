@@ -52,8 +52,26 @@ class SidecarTest(unittest.TestCase):
         self.assertIn('scenario = "a \\"quoted\\" scenario \\\\ test"\n', text)
 
     def test_invalid_scenario_is_refused(self) -> None:
-        with self.assertRaises(capture.Refused):
+        with self.assertRaises(capture.Refused) as raised:
             make_sidecar(scenario="x" * 201)
+        self.assertEqual(str(raised.exception), "scenario must be at most 200 characters")
+
+    def test_sidecar_direct_caller_guard_keeps_all_scenario_rules(self) -> None:
+        # 200 characters passes; newline and numeric count are refused with exact messages.
+        max_scenario = "x" * 200
+        self.assertIn(f'scenario = "{max_scenario}"\n', make_sidecar(scenario=max_scenario))
+        with self.assertRaises(capture.Refused) as ctrl:
+            make_sidecar(scenario="line one\nline two")
+        self.assertEqual(
+            str(ctrl.exception),
+            "scenario must be a single printable line with no control characters",
+        )
+        with self.assertRaises(capture.Refused) as count:
+            make_sidecar(scenario="account with 3 signers")
+        self.assertEqual(
+            str(count.exception),
+            "scenario must not contain numeric counts; describe intent in plain words",
+        )
 
 
 if __name__ == "__main__":
