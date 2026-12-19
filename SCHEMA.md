@@ -237,7 +237,13 @@ Each root document must satisfy the following structural requirements:
 
 ### Validator Enforcement and Error Conditions
 
-In `validate.py:370`, `check_root` enforces these invariants across every active network.
+Every problem line emitted by `validate.py` starts with a repository-relative path followed by
+`: <message>`. Fixture problems use the fixture directory path (`fixtures/<name>: <message>`),
+root document problems use the root file path (`corpus/root-<network>.json: <message>`), and
+root sidecar problems use the sidecar file path (`corpus/root-<network>.toml: <message>`). All
+three prefixes resolve directly from the repository root.
+
+In `validate.py`, `check_root` enforces these invariants across every active network.
 Failure to satisfy the contract results in specific validator error conditions:
 
 1. **Missing Root File**: If `corpus/root-<network>.json` does not exist for a referenced

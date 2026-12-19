@@ -61,7 +61,7 @@ class ManifestTest(unittest.TestCase):
             self.assertIn("id", parsed)
             self.assertIn("sha256", parsed)
 
-    def test_zero_em_dashes(self) -> None:
+    def test_this_file_has_zero_em_dashes(self) -> None:
         content = Path(__file__).read_text(encoding="utf-8")
         self.assertNotIn("\u2014", content)
 
