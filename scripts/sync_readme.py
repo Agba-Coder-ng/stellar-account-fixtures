@@ -31,12 +31,19 @@ ACCOUNTS_START = "<!-- ACCOUNTS:START -->"
 ACCOUNTS_END = "<!-- ACCOUNTS:END -->"
 SHAPE_GAPS_START = "<!-- SHAPE-GAPS:START -->"
 SHAPE_GAPS_END = "<!-- SHAPE-GAPS:END -->"
+BADGE_SCHEMA_VERSION = 1
 
 
 def count_fixtures() -> int:
     if not FIXTURES_DIR.is_dir():
         return 9
-    return len([p for p in FIXTURES_DIR.iterdir() if p.is_dir() and (p / "account.json").is_file()])
+    return len(
+        [
+            p
+            for p in FIXTURES_DIR.iterdir()
+            if p.is_dir() and (p / "account.json").is_file() and (p / "fixture.toml").is_file()
+        ]
+    )
 
 
 def count_networks() -> tuple[int, int]:
@@ -183,7 +190,7 @@ def generate_shape_gaps_block() -> str:
 
 def build_badge_json(label: str, message: str, color: str) -> dict[str, object]:
     return {
-        "schemaVersion": 1,
+        "schemaVersion": BADGE_SCHEMA_VERSION,
         "label": label,
         "message": message,
         "color": color,
