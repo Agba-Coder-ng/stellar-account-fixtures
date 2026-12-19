@@ -169,9 +169,10 @@ class ValidateReportIncompleteTest(unittest.TestCase):
 
         unreadable_line = f"fixtures/beta-bad-json: {validate.REPORT_UNREADABLE}"
         self.assertEqual(result.returncode, 1)
+        header = validate.report_header(root, [valid_line, unreadable_line])
         self.assertEqual(
             result.stdout.splitlines(),
-            [validate.report_header(root, [valid_line, unreadable_line]), valid_line, unreadable_line],
+            [header, valid_line, unreadable_line],
         )
         self.assertIn("fixtures/beta-bad-json: account.json is not JSON", result.stderr)
         self.assertNotIn("Traceback (most recent call last)", result.stdout)
