@@ -41,6 +41,8 @@ PASSPHRASES = {
 USER_AGENT = "stellar-account-fixtures-capture/0.1"
 ACCOUNT_CAP = 512_000
 ROOT_CAP = 128_000
+# Per-request socket timeout in seconds; fixed so slow links fail promptly rather than hanging.
+REQUEST_TIMEOUT = 15
 # A secret seed is the same shape as an account id with a different version
 # byte. Catching it here is cheaper than explaining it later.
 SEED_SHAPE = re.compile(rb"S[A-Z2-7]{55}")
@@ -75,7 +77,7 @@ def fetch(url: str, cap: int) -> bytes:
     last: Exception | None = None
     for attempt in range(3):
         try:
-            with OPENER.open(request, timeout=15) as response:
+            with OPENER.open(request, timeout=REQUEST_TIMEOUT) as response:
                 body = response.read(cap + 1)
         except urllib.error.HTTPError as exc:
             exc.close()
@@ -133,6 +135,8 @@ def sidecar(
     core: str,
     shape: list[str],
 ) -> str:
+    # Guard for direct callers of sidecar() (such as unit tests); capture() also checks
+    # scenario_error() up front so bad scenarios are refused before any network request.
     problem = scenario_error(scenario)
     if problem:
         raise Refused(problem)
@@ -184,6 +188,8 @@ def capture(
 ) -> Path:
     if not ID_SHAPE.match(fixture_id):
         raise Refused(f"fixture id {fixture_id!r} is not kebab-case")
+    # Refuse bad scenarios before any network request; sidecar() keeps its own guard for
+    # callers that invoke sidecar() directly without going through capture().
     problem = scenario_error(scenario)
     if problem:
         raise Refused(problem)

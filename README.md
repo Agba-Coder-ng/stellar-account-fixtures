@@ -25,25 +25,42 @@ verbatim, each with the provenance that lets you check the claim.
 
 ```
 fixtures/
+  README.md
   asset-heavy-exchange/     account.json  fixture.toml
   coordinator-data-entry/   account.json  fixture.toml
   default-plain/            account.json  fixture.toml
   domain-and-inflation/     account.json  fixture.toml
   issuer-auth-required/     account.json  fixture.toml
+  liquidity-pool-share/     account.json  fixture.toml
   multisig-custody/         account.json  fixture.toml
+  null-home-domain/         account.json  fixture.toml
   sponsored-trustlines/     account.json  fixture.toml
+  ten-balances-boundary/    account.json  fixture.toml
   testnet-multisig/         account.json  fixture.toml
   testnet-plain/            account.json  fixture.toml
+  testnet-sponsored/        account.json  fixture.toml
   unnormalized-home-domain/ account.json  fixture.toml
   whitespace-home-domain/   account.json  fixture.toml
 corpus/
+  README.md
+  account-links.md
+  balance-types.md
+  balances.md
   capture-log.md
+  choosing-a-fixture.md
   data-entries.md
+  field-coverage.md
+  home-domains.md
+  label-reachability.md
   ledger-ages.md
+  network-conformance.md
   provenance.md
+  recapture-example.md
   root-diff.md
   root-public.json
+  root-public.toml
   root-testnet.json
+  root-testnet.toml
   shape-matrix.md
   signers.md
   thresholds.md
@@ -92,7 +109,7 @@ seed-shaped string (`S...`) is refused by both the capture tool and the validato
 | Indicator | Value | Source |
 |---|---|---|
 | Verified Captures | **15 accounts** (12 Mainnet, 3 Test) | `fixtures/` |
-| Test Suite | **654 passing** | `python -m unittest` |
+| Test Suite | **668 passing** | `python -m unittest` |
 | Integrity Assurance | **SHA-256 sidecars verified** | `validate.py` |
 | Safety Invariant | **Zero secret keys (`S...`)** | Validator enforced |
 <!-- METRICS:END -->
@@ -167,9 +184,10 @@ python3 validate.py
 The tool refuses a `G`-shaped address whose checksum does not verify, refuses an endpoint
 whose `network_passphrase` is not the one that network should have, refuses a response
 that describes a different account, and refuses to write anything containing a
-seed-shaped string. `--root` selects the checkout to write into and defaults to the current
-directory. Existing fixtures are not overwritten without `--update`; add it only when
-intentionally replacing a capture:
+seed-shaped string. Each Horizon request uses a fixed 15-second timeout (`REQUEST_TIMEOUT`
+in `tools/capture.py`) across up to three attempts. `--root` selects the checkout to write
+into and defaults to the current directory. Existing fixtures are not overwritten without
+`--update`; add it only when intentionally replacing a capture:
 
 ```
 python3 tools/capture.py --network public --account G... \

@@ -76,6 +76,9 @@ AUTH_FLAGS = (
 # RecursionError rather than ValueError on some Pythons. It is still a file that does not
 # parse, and it is reported as one instead of escaping validate() as a traceback.
 TOO_DEEP = "nested too deeply to parse"
+# Marker emitted by --report for a fixture that returned early before shapes_of() could run;
+# parenthesized so it cannot be mistaken for a snake_case shape label or an empty shape set.
+REPORT_UNREADABLE = "(unreadable)"
 STRKEY_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 VERSION_ACCOUNT = 6 << 3
 VERSION_SEED = 18 << 3
@@ -396,6 +399,11 @@ def check_synthetic(corpus: Corpus, where: str, data: dict, account: dict) -> No
 def validate_fixture(corpus: Corpus, directory: Path, seen_ids: dict[str, str]) -> None:
     name = directory.name
     where = f"fixtures/{name}"
+
+    def report_unreadable() -> None:
+        if corpus.reporting:
+            corpus.report.append(f"{where}: {REPORT_UNREADABLE}")
+
     files = {p.name for p in directory.iterdir() if p.is_file()}
     extra = sorted(files - ALLOWED_FILES)
     missing = sorted(ALLOWED_FILES - files)
@@ -404,11 +412,13 @@ def validate_fixture(corpus: Corpus, directory: Path, seen_ids: dict[str, str]) 
     if missing:
         corpus.error(where, f"missing file(s): {', '.join(missing)}")
     if missing:
+        report_unreadable()
         return
     body = directory / "account.json"
     manifest_path = directory / "fixture.toml"
     data = load_manifest(corpus, manifest_path, where)
     if data is None:
+        report_unreadable()
         return
     check_common(corpus, where, data, manifest_path.read_bytes())
     network = data.get("network")
@@ -425,12 +435,15 @@ def validate_fixture(corpus: Corpus, directory: Path, seen_ids: dict[str, str]) 
         account = json.loads(raw_body)
     except ValueError as exc:
         corpus.error(where, f"account.json is not JSON: {exc}")
+        report_unreadable()
         return
     except RecursionError:
         corpus.error(where, f"account.json is not JSON: {TOO_DEEP}")
+        report_unreadable()
         return
     if not isinstance(account, dict):
         corpus.error(where, "account.json is not an object")
+        report_unreadable()
         return
     fixture_id = str(data.get("id"))
     account_id = str(data.get("account_id") or account.get("account_id") or "")
