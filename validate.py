@@ -541,6 +541,18 @@ def validate(root: Path, report: bool = False) -> tuple[list[str], list[str]]:
     return corpus.problems, corpus.report
 
 
+def report_header(root: Path, report: list[str]) -> str:
+    """One header line naming the root, the fixture count and the distinct label count."""
+    labels: set[str] = set()
+    for line in report:
+        _, _, raw_labels = line.partition(": ")
+        if raw_labels:
+            labels.update(label.strip() for label in raw_labels.split(",") if label.strip())
+    fixture_word = "fixture" if len(report) == 1 else "fixtures"
+    label_word = "label" if len(labels) == 1 else "labels"
+    return f"validate: report for {root} ({len(report)} {fixture_word}, {len(labels)} {label_word})"
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=Path(__file__).resolve().parent, type=Path)
@@ -551,6 +563,8 @@ def main(argv: list[str]) -> int:
         print(f"validate: no readable corpus at {root}", file=sys.stderr)
         return 2
     problems, report = validate(root, args.report)
+    if args.report:
+        print(report_header(root, report))
     for line in report:
         print(line)
     if problems:
