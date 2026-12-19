@@ -500,27 +500,29 @@ def check_root(corpus: Corpus, networks: set[str]) -> None:
     # An unknown network is already a problem on its fixture; there is no
     # passphrase to compare it against, and indexing NETWORKS with it would raise.
     for network in sorted(networks & set(NETWORKS)):
-        path = corpus.root / "corpus" / f"root-{network}.json"
+        where = f"corpus/root-{network}.json"
+        sidecar_where = f"corpus/root-{network}.toml"
+        path = corpus.root / where
         if not path.is_file():
-            corpus.error(f"corpus/root-{network}.json", MISSING_ROOT)
+            corpus.error(where, MISSING_ROOT)
             continue
         raw = path.read_bytes()
-        check_root_provenance(corpus, f"corpus/root-{network}.toml", path.with_suffix(".toml"), raw)
+        check_root_provenance(corpus, sidecar_where, path.with_suffix(".toml"), raw)
         try:
             root = json.loads(raw)
         except ValueError as exc:
-            corpus.error(f"corpus/root-{network}.json", f"not JSON: {exc}")
+            corpus.error(where, f"not JSON: {exc}")
             continue
         except RecursionError:
-            corpus.error(f"corpus/root-{network}.json", f"not JSON: {TOO_DEEP}")
+            corpus.error(where, f"not JSON: {TOO_DEEP}")
             continue
         if not isinstance(root, dict):
-            corpus.error(f"corpus/root-{network}.json", "not a JSON object")
+            corpus.error(where, "not a JSON object")
             continue
         _, passphrase = NETWORKS[network]
         if root.get("network_passphrase") != passphrase:
             corpus.error(
-                f"corpus/root-{network}.json",
+                where,
                 f"network_passphrase {root.get('network_passphrase')!r} "
                 f"is not the {network} passphrase",
             )
