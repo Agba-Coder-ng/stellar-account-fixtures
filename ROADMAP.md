@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-17 16:40Z (pin roadmap_progress helper and counts boundaries)
+Last updated: 2026-12-18T23:59Z (PR #287: tasks 2.61 to 2.64)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 58 | 60 | 97% |
+| 2 | Coverage | 62 | 64 | 97% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **78** | **81** | **96%** |
+| **All phases** | **Readiness total** | **82** | **85** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -183,10 +183,14 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.54** Pin `capture.main` boundary behaviour in `tests/test_tools_capturepy_main.py`. S. Deps: none. Done when: exit codes 0, 1 and 2 and output streams are asserted. **Issue:** #266. (done 2026-12-16: `tests/test_tools_capturepy_main.py` pins the CLI contract.)
 - [x] **2.55** Pin `manifest.main` boundary behaviour in `tests/test_tools_manifestpy_main.py`. S. Deps: none. Done when: JSON Lines output and exit code are asserted. **Issue:** #270. (done 2026-12-16: `tests/test_tools_manifestpy_main.py` pins the manifest CLI.)
 - [x] **2.56** Refuse a `--check` path that is a directory or does not exist with one stderr line naming the path and exit 2 in `scripts/roadmap_progress.py`, covered by `tests/test_roadmap_progress_bad_path.py`. S. Deps: none. Done when: a directory and a missing path each print one line naming the path and exit 2, the default roadmap still passes, and the new subprocess suite passes. **Issue:** #211. (done 2026-12-17 01:16: the refusal runs before `Path.read_text`, so `IsADirectoryError` and `FileNotFoundError` can no longer escape as tracebacks.)
-- [x] **2.57** Pin `_percent` boundary behaviour in `tests/test_scripts_roadmap_progresspy__percent.py`. S. Deps: none. Done when: zero-total, full-completion and representative rounding inputs are asserted. **Issue:** #225. (done 2026-12-17: `_percent` boundary pinned.)
-- [x] **2.58** Pin `_tally` boundary behaviour in `tests/test_scripts_roadmap_progresspy__tally.py`. S. Deps: none. Done when: done mark, unfinished marks and boundary strings are asserted. **Issue:** #226. (done 2026-12-17: `_tally` boundary pinned.)
-- [x] **2.59** Pin `_title` boundary behaviour in `tests/test_scripts_roadmap_progresspy__title.py`. S. Deps: none. Done when: parenthetical stripping, plain titles and whitespace/punctuation boundaries are asserted. **Issue:** #227. (done 2026-12-17: `_title` boundary pinned.)
-- [x] **2.60** Pin `counts` boundary behaviour in `tests/test_scripts_roadmap_progresspy_counts.py`. S. Deps: none. Done when: missing headings, empty phases, no-gate roadmaps and representative phase/backlog/gate counts are asserted. **Issue:** #228. (done 2026-12-17: `counts` boundary pinned.)
+- [x] **2.57** Pin `READINESS_MAX` boundary behaviour in `tests/test_scripts_roadmap_progresspy_readiness_max.py`. S. Deps: none. Done when: exact value and boundary/non-boundary phase inclusion in readiness totals are asserted. **Issue:** #221. (done 2026-12-17: `tests/test_scripts_roadmap_progresspy_readiness_max.py` pins `READINESS_MAX`.)
+- [x] **2.58** Pin `SUM_ROW` boundary behaviour in `tests/test_scripts_roadmap_progresspy_sum_row.py`. S. Deps: none. Done when: template value, zero/complete/partial formatting and missing-key refusal are asserted. **Issue:** #222. (done 2026-12-17: `tests/test_scripts_roadmap_progresspy_sum_row.py` pins `SUM_ROW`.)
+- [x] **2.59** Pin `Count` boundary behaviour in `tests/test_scripts_roadmap_progresspy_count.py`. S. Deps: none. Done when: zero/empty and representative fields, equality, immutability and slots are asserted. **Issue:** #223. (done 2026-12-17: `tests/test_scripts_roadmap_progresspy_count.py` pins `Count`.)
+- [x] **2.60** Pin `Count.row` boundary behaviour in `tests/test_scripts_roadmap_progresspy_row.py`. S. Deps: none. Done when: zero-denominator, extreme and representative percentage row formatting are asserted. **Issue:** #224. (done 2026-12-17: `tests/test_scripts_roadmap_progresspy_row.py` pins `Count.row`.)
+- [x] **2.61** Pin `_percent` boundary behaviour in `tests/test_scripts_roadmap_progresspy__percent.py`. S. Deps: none. Done when: zero-total, full-completion and representative rounding inputs are asserted. **Issue:** #225. (done 2026-12-17: `_percent` boundary pinned.)
+- [x] **2.62** Pin `_tally` boundary behaviour in `tests/test_scripts_roadmap_progresspy__tally.py`. S. Deps: none. Done when: done mark, unfinished marks and boundary strings are asserted. **Issue:** #226. (done 2026-12-17: `_tally` boundary pinned.)
+- [x] **2.63** Pin `_title` boundary behaviour in `tests/test_scripts_roadmap_progresspy__title.py`. S. Deps: none. Done when: parenthetical stripping, plain titles and whitespace/punctuation boundaries are asserted. **Issue:** #227. (done 2026-12-17: `_title` boundary pinned.)
+- [x] **2.64** Pin `counts` boundary behaviour in `tests/test_scripts_roadmap_progresspy_counts.py`. S. Deps: none. Done when: missing headings, empty phases, no-gate roadmaps and representative phase/backlog/gate counts are asserted. **Issue:** #228. (done 2026-12-17: `counts` boundary pinned.)
 
 ### Phase 3: Consumer contract
 
@@ -210,7 +214,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
-| 2026-12-17 16:40 | Tasks 2.57 to 2.60 (closing #225, #226, #227, #228): pin `_percent`, `_tally`, `_title` and `counts` boundary behaviour in focused `roadmap_progress` tests, and regenerate README metrics and badge data. | 2.57, 2.58, 2.59, 2.60 |
+| 2026-12-17 16:40 | Tasks 2.57 to 2.60 (closing #221, #222, #223, #224): pin `READINESS_MAX`, `SUM_ROW`, `Count` and `Count.row` boundary behaviour in `scripts/roadmap_progress.py` with focused unit tests, and regenerate README metrics and badge data. | 2.57, 2.58, 2.59, 2.60 |
 | 2026-12-17 01:16 | Task 2.56 (closing #211): `scripts/roadmap_progress.py` refuses a path that is a directory or does not exist with one stderr line naming the path and exit 2, following the convention `validate.py` already uses, instead of letting an `IsADirectoryError` or `FileNotFoundError` traceback escape. The default path and the exit 1 stale-table path are unchanged. `tests/test_roadmap_progress_bad_path.py` drives both cases as subprocesses. README metrics and badge data were regenerated for the added cases. | 2.56 |
 | 2026-12-16 19:06 | Tasks 2.52 to 2.55 (closing #263, #265, #266, #270): pin `toml_escape`, `capture`, `capture.main` and `manifest.main` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |
@@ -259,6 +263,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 | 2026-11-02 12:42 | Six mainnet accounts, `validate.py`, `tools/capture.py` and `test_validate.py` land in the first commit on `main`, captured from `horizon.stellar.org` on Horizon 30.0.0 at ledgers 65266813 to 65266866 and written as sorted-key JSON with one sidecar each. `validate.py` checks every sidecar against the bytes beside it and against the shape vocabulary. Eight defects were found by writing the tests and fixed in the same work, all of them in the code rather than in a fixture: `REQUIRED` demanded the five provenance keys from a `synthetic` fixture that `check_common` forbids them, so no synthetic fixture could ever validate; `load_manifest` read the sidecar with `read_text`, whose universal newlines turned CRLF into LF before the CRLF check could see it, so that check was dead code; `check_root` indexed `NETWORKS[network]` with an unvalidated key, so a sidecar naming a made-up network plus a file of that name raised instead of reporting; `shapes_of` did unguarded arithmetic and iteration over body fields, so a threshold written as a string crashed the validator rather than failing it; `tools/capture.py` accepted a `G`-shaped address whose CRC16 does not verify, so a typo cost a Horizon round trip instead of a refusal; its local refusals ran after the request rather than before it; the root document was parsed with no guard, so an HTML error page raised instead of refusing; and `urllib` follows a 3xx by default, which is the one that matters most here, because a redirect would have written bytes served from somewhere else under the URL the sidecar records as its source and the passphrase check on the root document would never have seen it. `fetch` now uses an opener that refuses a redirect, and the loopback suite covers that and the size cap. `issuer-auth-required`'s scenario said 152 sponsorships where the bytes say `num_sponsoring` is 150; corrected, and that drift is why 0.6 is open. `SCHEMA.md` is version 1, `README.md` states the eight uncovered labels rather than implying coverage, and its report block is the command's output with a staleness note rather than a hand-written list. Not verified: any GitHub state at all, since this document was written before the repository existed. Verified locally: `validate.py` exits 0, 95 tests pass on Python 3.12.3 and again on 3.11.16, `ruff check` and `ruff format --check` are clean, `mypy` is clean on three files, and the `shape` line `capture.py` now generates is byte-identical to the six already on disk. | 0.1 to 0.5, 0.6 left open |
 | 2026-12-09 22:40 | ci: add the supply-chain malware scan gate. It scans every tracked file for the PolinRider indicators (invisible Unicode, decode-and-eval loaders, install-hook droppers, VS Code auto-run tasks, credential harvesting and exfiltration endpoints) plus risky workflow triggers, and runs OSV-Scanner over the lockfiles. The workflow runs on `pull_request` and on `push` to `main` with a read-only token, so a pull request under scan cannot reach secrets. | none ticked |
 |---|---|---|
+| 2026-12-17 16:40 | Tasks 2.61 to 2.64 (closing #225, #226, #227, #228): pin `_percent`, `_tally`, `_title` and `counts` boundary behaviour in focused `roadmap_progress` tests, and regenerate README metrics and badge data. | 2.61, 2.62, 2.63, 2.64 |
 
 
 <!-- updated -->
